@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Our First Little Forever</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Playfair Display', Georgia, serif;
+      background: #050405;
+      color: #f1e9e1;
+      overflow-x: hidden;
+    }
+
+    /* Background bintang */
+    #stars, #stars2, #stars3 {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      display: block;
+      z-index: -1;
+    }
+    #stars:after, #stars2:after, #stars3:after {
+      content: " ";
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: url("https://www.transparenttextures.com/patterns/stardust.png") repeat;
+    }
+    #stars:after { animation: moveStars 200s linear infinite; }
+    #stars2:after { animation: moveStars 400s linear infinite; opacity: .6; }
+    #stars3:after { animation: moveStars 600s linear infinite; opacity: .3; }
+
+    @keyframes moveStars {
+      from { background-position: 0 0; }
+      to { background-position: 10000px 5000px; }
+    }
+
+    .wrap { max-width: 900px; margin: 0 auto; padding: 20px; }
+    header { text-align: center; padding: 20px 10px; }
+
+    header h1 {
+      margin: 0;
+      font-size: 36px;
+      color: silver; /* WARNA SILVER */
+      text-shadow: 0 0 10px #aaa, 0 0 20px #fff;
+      animation: glow 3s ease-in-out infinite alternate;
+    }
+
+    @keyframes glow {
+      from { text-shadow: 0 0 10px #aaa, 0 0 20px #fff; }
+      to { text-shadow: 0 0 20px #fff, 0 0 40px #aaa; }
+    }
+
+    .audio-top { text-align: center; margin: 15px 0 30px; }
+    .audio-top audio { width: 80%; }
+
+    /* Slideshow */
+    .slideshow { margin-bottom: 30px; text-align: center; }
+    .slides { position: relative; }
+    .slide { display: none; }
+    .slide.show { display: block; }
+
+    .polaroid {
+      background: white;
+      padding: 10px 10px 20px;
+      border-radius: 6px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.6);
+      text-align: center;
+      max-width: 320px;
+      margin: auto;
+      animation: floaty 6s ease-in-out infinite;
+    }
+    .polaroid img { width: 100%; height: auto; border-radius: 4px; }
+    .polaroid p {
+      margin-top: 8px;
+      font-size: 14px;
+      color: #333;
+      font-style: italic;
+    }
+
+    @keyframes floaty {
+      0% { transform: translateY(0) rotate(0deg) scale(1); }
+      50% { transform: translateY(-8px) rotate(-1deg) scale(1.02); }
+      100% { transform: translateY(0) rotate(0deg) scale(1); }
+    }
+
+    .controls { display: flex; justify-content: space-between; align-items: center; margin-top: 10px; }
+    .btn { background: rgba(255,255,255,0.05); border: none; color: #bfb8b0; padding: 6px 12px; border-radius: 6px; cursor: pointer; }
+    .indicators { display: flex; gap: 6px; align-items: center; justify-content: center; margin-top: 10px; }
+    .dot { width: 10px; height: 10px; border-radius: 50%; background: rgba(255,255,255,0.2); cursor: pointer; }
+    .dot.active { background: #c9a76d; }
+
+    .letter {
+      background: rgba(255,255,255,0.08);
+      padding: 30px;
+      border-radius: 12px;
+      animation: fadeIn 2s ease;
+      margin-bottom: 40px;
+    }
+    .letter p {
+      line-height: 1.9;
+      font-size: 18px;
+      color: #f1e9e1;
+      margin-bottom: 20px;
+      text-align: justify;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+
+<body>
+  <div id="stars"></div>
+  <div id="stars2"></div>
+  <div id="stars3"></div>
+
+  <div class="wrap">
+    <header>
+      <h1>Our First Little Forever</h1>
+    </header>
+
+    <!-- Musik -->
+    <div class="audio-top">
+      <audio id="bgAudio" controls loop preload="auto">
+        <source src="birds-of-a-feather.mp3" type="audio/mpeg">
+        Browser Anda tidak mendukung audio.
+      </audio>
+    </div>
+
+    <!-- Slideshow -->
+    <section class="slideshow" aria-label="Galeri foto">
+      <div class="slides" id="slides">
+        <div class="slide show"><div class="polaroid"><img src="bubuy1.jpg" alt="Bubuy 1"><p>For my love.</p></div></div>
+        <div class="slide"><div class="polaroid"><img src="bubuy2.jpg" alt="Bubuy 2"><p>My person.</p></div></div>
+        <div class="slide"><div class="polaroid"><img src="bubuy3.jpg" alt="Bubuy 3"><p>My comfort.</p></div></div>
+        <div class="slide"><div class="polaroid"><img src="bubuy4.jpg" alt="Bubuy 4"><p>My heart.</p></div></div>
+      </div>
+
+      <div class="controls">
+        <button class="btn" id="prev">⟨ Sebelumnya</button>
+        <div class="indicators" id="indicators"></div>
+        <button class="btn" id="next">Berikutnya ⟩</button>
+      </div>
+    </section>
+
+    <!-- Surat -->
+    <aside class="letter">
+      <div class="content">
+        <p>Hi, Love! 
+        I can’t believe how fast time moves when my days are filled with you. Even though it’s only been a month, it feels like my heart has known you much longer. Every moment, every little laugh, every late-night talk, and every silence we share has become something I treasure more than I can explain.</p>
+
+        <p>I want you to know something, and I want you to feel it — I love you, truly. I love you in a way that makes me want to hold your hand through every season of life, through the sunny days and the storms. When I say I’m here for you, I mean it with my whole heart. You don’t have to question where you stand with me, because your place in my heart is safe, steady, and warm.</p>
+
+        <p>With you, I feel this comfort I’ve never had before. You make me feel calm, understood, and cared for in ways I didn’t expect. And I want you to feel the same security with me. I’m not going anywhere, Bubuy. I don’t want to lose you. I don’t want distance, doubts, or anything else to make you feel unsure. I’m here, choosing you, holding your hand tightly — not just today, but every day after this.</p>
+
+        <p>Thank you for being you. Thank you for letting me in, for making me smile, for being the person I get excited to talk to, for giving me a kind of happiness that feels soft and real. One month with you has already meant so much, and I can’t wait for all the months — and years — that will follow.</p>
+
+        <p>Enjoy your first month with me, Buy.  
+        Here’s my hand, always.</p>
+      </div>
+    </aside>
+  </div>
+
+  <script>
+    const slides = Array.from(document.querySelectorAll('.slide'));
+    const indicators = document.getElementById('indicators');
+    let idx = 0;
+
+    function showSlide(i) {
+      slides.forEach((s, si) => s.classList.toggle('show', si === i));
+      document.querySelectorAll('.dot').forEach((d, di) => d.classList.toggle('active', di === i));
+      idx = i;
+    }
+
+    slides.forEach((s, i) => {
+      const d = document.createElement('div');
+      d.className = 'dot' + (i === 0 ? ' active' : '');
+      d.addEventListener('click', () => showSlide(i));
+      indicators.appendChild(d);
+    });
+
+    document.getElementById('prev').addEventListener('click', () => showSlide((idx - 1 + slides.length) % slides.length));
+    document.getElementById('next').addEventListener('click', () => showSlide((idx + 1) % slides.length));
+    setInterval(() => showSlide((idx + 1) % slides.length), 6000);
+  </script>
+
+</body>
+</html>
